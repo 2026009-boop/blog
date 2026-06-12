@@ -1,0 +1,392 @@
+/* ==========================================================================
+   1. 全体のリセットと共通設定
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+    background-color: #f8f9fa;
+    color: #333333;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+/* ==========================================================================
+   2. ヘッダーのデザイン (site-header)
+   ========================================================================== */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    padding: 1.5rem 5%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-logo h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    color: #1a1a1a;
+}
+
+.header-nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.header-nav a {
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: #666666;
+    padding: 0.5rem 0;
+    position: relative;
+}
+
+/* ナビゲーションのホバーアニメーション（下線が伸びる） */
+.header-nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #1a1a1a;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+    transform-origin: right;
+}
+
+.header-nav a:hover {
+    color: #1a1a1a;
+}
+
+.header-nav a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* ==========================================================================
+   3. ブログ一覧レイアウト (blogList)
+   ========================================================================== */
+.blogList {
+    max-width: 800px;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+}
+
+.blogList ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; /* 記事同士の間隔 */
+}
+
+/* 記事カードのスタイル */
+.blogList .blog.list {
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.03);
+    border: 1px solid #eef2f5;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ホバー時にカードを浮かせる効果 */
+.blogList .blog.list:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* 記事タイトル */
+.blogList .blog.list h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.4;
+}
+
+.blogList .blog.list h3 a {
+    color: #1a1a1a;
+}
+
+.blogList .blog.list h3 a:hover {
+    color: #0056b3; /* ホバー時に青っぽく変色 */
+}
+
+/* 本文の三点リーダー部分 */
+.blogList .blog.list p:nth-of-type(1) {
+    color: #555555;
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
+}
+
+/* 作成者名 */
+.blogList .blog.list p:nth-of-type(2) {
+    color: #888888;
+    font-size: 0.8rem;
+    text-align: right;
+    font-weight: 500;
+}
+
+/* 作成者名の前にアイコン風の装飾を付与 */
+.blogList .blog.list p:nth-of-type(2)::before {
+    content: 'by ';
+    font-style: italic;
+    color: #bbbbbb;
+}
+
+/* ==========================================================================
+   4. データがない時のメッセージ (empty-message)
+   ========================================================================== */
+.empty-message {
+    max-width: 800px;
+    margin: 5rem auto;
+    text-align: center;
+    color: #888888;
+    font-size: 1.1rem;
+    padding: 3rem 1.5rem;
+    background-color: #ffffff;
+    border-radius: 8px;
+    border: 2px dashed #e0e0e0;
+}
+
+/* ==========================================================================
+   5. レスポンシブ対応（スマホ表示）
+   ========================================================================== */
+@media (max-width: 576px) {
+    .site-header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+    
+    .header-nav ul {
+        gap: 1.5rem;
+    }
+
+    .blogList {
+        margin: 1.5rem auto;
+    }
+
+    .blogList .blog.list {
+        padding: 1.5rem;
+    }
+    
+    .blogList .blog.list h3 {
+        font-size: 1.2rem;
+    }
+}
+
+/* ==========================================================================
+   6. フォームのデザイン (新規投稿画面用)
+   ========================================================================== */
+form {
+    max-width: 600px;
+    margin: 4rem auto;
+    padding: 2.5rem;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.03);
+    border: 1px solid #eef2f5;
+}
+
+/* 各入力項目の外枠 */
+.form-group {
+    margin-bottom: 1.75rem;
+}
+
+/* インプット、テキストエリア共通の洗練されたスタイル */
+.form-group input[type="text"],
+.form-group textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    font-size: 1rem;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    background-color: #fafafa;
+    color: #333333;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+/* プレースホルダー（薄い文字）の色 */
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #aaaaaa;
+}
+
+/* 入力エリアにフォーカスしたときのアニメーション */
+.form-group input[type="text"]:focus,
+.form-group textarea:focus {
+    border-color: #1a1a1a; /* 枠線を黒に */
+    background-color: #ffffff; /* 背景を白に */
+    box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.1); /* ほんのり影をつける */
+}
+
+/* 本文テキストエリアの高さ設定 */
+.form-group textarea {
+    height: 200px;
+    resize: vertical; /* ユーザーが縦方向にのみサイズ調整できるように設定 */
+    line-height: 1.7;
+}
+
+/* ==========================================================================
+   7. ボタンエリアのデザイン
+   ========================================================================== */
+.button-group {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+/* 投稿ボタン（黒ベースで引き締める） */
+.button-group .submit-btn {
+    flex: 1; /* ボタンを広げる */
+    padding: 0.85rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: #1a1a1a;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+.button-group .submit-btn:hover {
+    background-color: #333333;
+}
+
+.button-group .submit-btn:active {
+    transform: scale(0.98); /* クリックした瞬間に少し凹む演出 */
+}
+
+/* キャンセルボタン（リンクだけどボタン風に見せる） */
+.button-group .cancel-btn {
+    padding: 0.85rem 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #666666;
+    background-color: #eef2f5;
+    border-radius: 6px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.button-group .cancel-btn:hover {
+    color: #333333;
+    background-color: #e0e6ed;
+}
+
+/* ==========================================================================
+   8. 新規投稿画面用のレスポンシブ対応（スマホ表示）
+   ========================================================================== */
+@media (max-width: 576px) {
+    form {
+        margin: 2rem 1rem;
+        padding: 1.5rem;
+    }
+
+    .button-group {
+        flex-direction: column; /* スマホではボタンを縦並びに */
+        gap: 1rem;
+    }
+
+    .button-group .submit-btn,
+    .button-group .cancel-btn {
+        width: 100%; /* スマホではどちらも横幅いっぱいに */
+        box-sizing: border-box;
+    }
+}
+
+/* ==========================================================================
+   9. ブログ詳細画面のデザイン (blogdetail用)
+   ========================================================================== */
+/* ヘッダーの直後にある、全体を囲む外側のdiv */
+body > div:not(.blogList):not(.empty-message):not(form) {
+    max-width: 800px;
+    margin: 4rem auto;
+    padding: 0 1.5rem;
+}
+
+/* 記事コンテンツを包む内側のdiv（白い記事カード風にする） */
+body > div:not(.blogList):not(.empty-message):not(form) > div {
+    background-color: #ffffff;
+    padding: 3.5rem 3rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.03);
+    border: 1px solid #eef2f5;
+}
+
+/* ブログタイトル (h3) */
+body > div:not(.blogList):not(.empty-message):not(form) h3 {
+    font-size: 2rem;
+    color: #1a1a1a;
+    line-height: 1.4;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+}
+
+/* 作成者名 (h2) */
+body > div:not(.blogList):not(.empty-message):not(form) h2 {
+    font-size: 0.9rem;
+    color: #888888;
+    font-weight: 500;
+    margin-bottom: 2.5rem; /* 本文との間にしっかり余白を取る */
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #eeeeee; /* タイトルエリアと本文を区切る線 */
+}
+
+/* 作成者名の前に「by」を自動付与 */
+body > div:not(.blogList):not(.empty-message):not(form) h2::before {
+    content: "by ";
+    font-style: italic;
+    color: #bbbbbb;
+}
+
+/* ブログ本文 (p) */
+body > div:not(.blogList):not(.empty-message):not(form) p {
+    font-size: 1.05rem;
+    color: #333333;
+    line-height: 1.85; /* 長文でも目が疲れない絶妙な行間 */
+    white-space: pre-wrap; /* 管理画面で入れた改行をそのまま画面に反映させる */
+    letter-spacing: 0.03em;
+}
+
+/* ==========================================================================
+   10. 詳細画面用のレスポンシブ対応（スマホ表示）
+   ========================================================================== */
+@media (max-width: 576px) {
+    body > div:not(.blogList):not(.empty-message):not(form) {
+        margin: 1.5rem auto;
+    }
+
+    body > div:not(.blogList):not(.empty-message):not(form) > div {
+        padding: 2rem 1.5rem; /* スマホでは内側の余白を狭めて画面を広く使う */
+    }
+
+    body > div:not(.blogList):not(.empty-message):not(form) h3 {
+        font-size: 1.5rem; /* タイトルをスマホ用に少し縮小 */
+    }
+
+    body > div:not(.blogList):not(.empty-message):not(form) h2 {
+        margin-bottom: 1.5rem;
+    }
+}

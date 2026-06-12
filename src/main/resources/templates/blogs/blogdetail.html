@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/blogstyle.css">
+    <title>view</title>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-logo">
+            <h1>BLOG</h1>
+        </div>
+        <nav class="header-nav">
+            <ul>
+                <li><a href="/blogs">BLOG LIST</a></li>
+                <li><a href="/blogs/new">ADD BLOG</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div>
+        <div>
+            <h3 th:text="${blogdetail.title}">タイトル</h3>
+            <h2 th:text="${blogdetail.name}">作成</h2>
+            <p th:text="${blogdetail.body}">文</p>
+        </div>
+    </div>
+</body>
+</html>
